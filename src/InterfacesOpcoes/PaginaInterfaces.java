@@ -112,6 +112,9 @@ public class PaginaInterfaces {
                 //Parametro do Objeto instanciado que recebe as variaveis digitadas pelo usuario para compor o cadastro do nome e cargo do funcionario
                 bancoObjeto.setListaFuncionarios(cargo.toUpperCase(), nomeFuncionario);
 
+                //Mensagem informando que o cadastro foi realizado com sucesso
+                System.out.println("Cadastro realizado com sucesso!!!");
+
                 //Metodo que retorna ao menu principal
                 paginaInicial(bancoObjeto, registroObjeto);
             }
@@ -188,32 +191,33 @@ public class PaginaInterfaces {
 
             }
 
-            //IF que verifica o intervalo de tempo
+            //IF que verifica o intervalo de tempo acaba aqui
         }
             //FOR do listaFuncionarios acaba aqui
     }
-        //For do Map ID termina aqui
 
 
-
-
+    //Função que exibe os pontos dos funcionarios
     public static void exibirPontoFuncionarios(BancoDeUsuarios bancoObjeto, RegistroPonto registroPonto) {
-
+        //Estrutura de repetição que percorre todo o Map e exibe ao usuario
             for (Map.Entry<String, List<LocalDateTime>> pontoExibir : registroPonto.getPontoFuncionario().entrySet()) {
                System.out.println("|| Nome do Funcionário: " + pontoExibir.getKey() + "|| Ponto: " + pontoExibir.getValue());
             }
     }
 
-
+    //Função que exibe a lista de funcionarios
     public static void exibirFuncionarios(BancoDeUsuarios bancoObjeto) {
+        //Estrutura de repetição que retorna os valores da ID e do nome do funcionario
         for (Map.Entry<Integer, String> idExibir : bancoObjeto.getIdFuncionario().entrySet()) {
             String nomeFuncionario = idExibir.getValue();
 
-            //Estrutura FOR que verifica se os valores dentro collection ListaFuncionarios é igual a do idFuncionarios para exibir o cargo
+            //Estrutura de repetição que possui uma estrutura de condição
+            // que verifica se os valores dentro collection ListaFuncionarios é igual a da Collection idFuncionarios para exibir o cargo
             for(Map.Entry<String, String> verficarCargo : bancoObjeto.getListaFuncionarios().entrySet()){
                 if(verficarCargo.getValue().equalsIgnoreCase(nomeFuncionario)){
                     System.out.println(" ID: " + idExibir.getKey() + "|| Cargo: " + verficarCargo.getKey() + "|| Nome: " + nomeFuncionario);
                 }
+
             }
 
         }
