@@ -2,21 +2,21 @@ package bancoDeUsuarios;
 
 
 import java.time.LocalTime;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class RegistroPonto {
-    private Map<String, LocalTime> pontoFuncionario = new HashMap<>();
+    private Map<String, List<LocalTime>> pontoFuncionario = new HashMap<>();
 
     public RegistroPonto(){
 
     }
 
-    public Map<String, LocalTime> getPontoFuncionario() {
+    //Registro de ponto do Funcionario
+    public Map<String, List<LocalTime>> getPontoFuncionario() {
         return pontoFuncionario;
     }
 
-    public void setPontoFuncionario(String nomeFuncionario, LocalTime registroPonto) {
-        pontoFuncionario.put(nomeFuncionario, registroPonto);
+    public void setPontoFuncionario(String nomeFuncionario, LocalTime registrarPonto) {
+        pontoFuncionario.computeIfAbsent(nomeFuncionario, F -> new ArrayList<>()).add(registrarPonto);
     }
 }

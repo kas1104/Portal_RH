@@ -54,9 +54,6 @@ public class PaginaInterfaces {
         sc.close();
     }
 
-    public static void exibirPontoFuncionarios(BancoDeUsuarios bancoObjeto, RegistroPonto registroPonto) {
-
-    }
 
     public static void cadastrarUsuario(Scanner sc, BancoDeUsuarios bancoObjeto, RegistroPonto registroObjeto) {
 
@@ -94,45 +91,57 @@ public class PaginaInterfaces {
         }
     }
 
-    public static void registrarPonto(Scanner sc, RegistroPonto registroObjeto, BancoDeUsuarios bancoObjeto){
-        LocalTime pontoFuncionario = LocalTime.now();
+    public static void registrarPonto(Scanner sc, RegistroPonto registroObjeto, BancoDeUsuarios bancoObjeto) {
+        LocalTime pontoFuncionario = LocalTime.now().withNano(0);
 
-        //Estrutura for que serve para registrar o ponto
-        for (int x = 0; x < bancoObjeto.getListaFuncionarios().size() + 1; x++) {
-            for(Map.Entry<String, String> exibirPonto : bancoObjeto.getListaFuncionarios().entrySet()) {
+        System.out.println("Digite a id do Funcionário:");
+        int id = sc.nextInt();
 
-                System.out.println("Digite a id do Funcionário:");
-                int id = sc.nextInt();
+        for (Map.Entry<Integer, String> exibirPonto : bancoObjeto.getIdFuncionario().entrySet()) {
 
+            for(Map.Entry<String, String> verificarPontofuncionario : bancoObjeto.getListaFuncionarios().entrySet()) {
                 //Se o id existir ele retorna o parametro abaixo
-                if (bancoObjeto.getIdFuncionario().entrySet().contains(id)) {
+                if ((verificarPontofuncionario.getKey().equalsIgnoreCase("gerente") || verificarPontofuncionario.getKey().equalsIgnoreCase("estagiario"))) {
+                    System.out.println(verificarPontofuncionario.getKey() + " não batem pontos!!");
+                }
+                //If Acaba aqui
+                else if(exibirPonto.getKey().equals(id)){
 
                     registroObjeto.setPontoFuncionario(exibirPonto.getValue(), pontoFuncionario);
 
+                    System.out.println("Ponto Registrado com Sucesso!!");
+
                     paginaInicial(bancoObjeto, registroObjeto);
+
                 }
-                //If Acaba aqui
-                else {
-                    System.out.println("Digite um valor valido!!!");
-                }
-                //For do Map termina aqui
             }
-            //FOR termina aqui
+            //FOR do listaFuncionarios acaba aqui
         }
+        //For do Map ID termina aqui
     }
 
-    public static void exibirFuncionarios(BancoDeUsuarios bancoObjeto) {
 
-        for (Map.Entry<String, String> ExibirLista : bancoObjeto.getListaFuncionarios().entrySet()) {
-            for(Map.Entry<Integer, String> idExibir : bancoObjeto.getIdFuncionario().entrySet()) {
-                System.out.println(" ID: " + idExibir.getKey() + "|| Cargo: " + ExibirLista.getKey() + "|| Nome: " + ExibirLista.getValue());
+    public static void exibirPontoFuncionarios(BancoDeUsuarios bancoObjeto, RegistroPonto registroPonto) {
 
-                System.out.println();
+            for (Map.Entry<String, List<LocalTime>> pontoExibir : registroPonto.getPontoFuncionario().entrySet()) {
+               System.out.println("|| Nome do Funcionário: " + pontoExibir.getKey() + "|| Ponto: " + pontoExibir.getValue());
             }
+        }
+
+
+    public static void exibirFuncionarios(BancoDeUsuarios bancoObjeto) {
+        for (Map.Entry<Integer, String> idExibir : bancoObjeto.getIdFuncionario().entrySet()) {
+            String nomeFuncionario = idExibir.getValue();
+
+            //Estrutura FOR que verifica se os valores dentra collection ListaFuncionarios é igual a do idFuncionarios para exxibir o cargo
+            for(Map.Entry<String, String> verficarCargo : bancoObjeto.getListaFuncionarios().entrySet()){
+                if(verficarCargo.getValue().equalsIgnoreCase(nomeFuncionario)){
+
+                    System.out.println(" ID: " + idExibir.getKey() + "|| Cargo: " + verficarCargo.getKey() + "|| Nome: " + nomeFuncionario);
+                }
+            }
+
         }
     }
 }
-
-
-
 
